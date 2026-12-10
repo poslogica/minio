@@ -24,8 +24,10 @@
 # sonicsort-debian:local -- its own trixie-slim from poslogica/debuerreotype;
 # the default is the public image of the same variant.
 ARG DEBIAN_BASE=debian:trixie-slim
+# The compiler is our own Go build, not a registry pull.
+ARG GOLANG_BASE=basewarden-golang:basewarden
 
-FROM golang:1.27-alpine AS build
+FROM ${GOLANG_BASE} AS build
 
 ARG RELEASE_TAG=RELEASE.2025-10-15T17-29-55Z
 ARG COMMIT_ID=unknown
